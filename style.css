@@ -1,0 +1,789 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap'); /* Added Orbitron for futuristic headings, Share Tech Mono for some details */
+
+:root {
+    /* Dark Theme (Default) */
+    --bg-color: hsl(0, 0%, 2%);
+    --bg-gradient-start: hsl(240, 5%, 5%);
+    --bg-gradient-end: hsl(0, 0%, 0%);
+    --text-color: hsl(0, 0%, 95%);
+
+    /* Primary Accent (Sky Blue) */
+    --accent-color: hsl(195, 95%, 50%);
+    --accent-glow: hsla(195, 95%, 65%, 0.6);
+
+    /* Warning & Secondary Green (for moves/O player) */
+    --warning-color: hsl(0, 90%, 60%);
+    --warning-glow: hsla(0, 90%, 70%, 0.5);
+    --highlight-move-dot: hsl(120, 80%, 60%);
+    --tictactoe-player-O: hsl(120, 80%, 50%);
+    --tictactoe-player-O-glow: hsla(120, 80%, 60%, 0.5);
+
+
+    /* Chess Board colors */
+    --chess-board-dark: hsl(240, 3%, 12%);
+    --chess-board-light: hsl(240, 6%, 20%);
+
+    /* Tic-Tac-Toe Colors */
+    --tictactoe-board-bg: hsl(240, 3%, 12%);
+    --tictactoe-square-bg: hsl(240, 6%, 20%);
+    --tictactoe-square-border: hsl(240, 5%, 20%); /* Adjusted for thinner, less contrasting line */
+
+
+    /* Game Info & UI */
+    --ui-panel-bg: hsl(240, 5%, 12%);
+    --header-text: #ffffff;
+    --button-bg: var(--accent-color);
+    --button-hover: hsl(195, 95%, 40%);
+    --dialog-bg: hsl(240, 5%, 15%);
+    --dialog-border: hsl(240, 5%, 22%);
+
+    /* Toggle Switch variables (Dark theme) */
+    --track-bg: hsl(240, 5%, 20%);
+    --track-border: hsl(240, 5%, 30%);
+    --handle-bg: var(--accent-color);
+    --handle-icon-color: var(--text-color); /* White icon on colored handle */
+
+    /* Highlights */
+    --selected-square-border: var(--accent-color);
+    --in-check-bg: var(--warning-color);
+    --turn-indicator-white: var(--accent-color);
+    --turn-indicator-black: hsl(240, 5%, 35%);
+    --highlight-capture-ring: var(--warning-color);
+    --tictactoe-player-X: var(--warning-color); /* Red for player X */
+
+
+    /* --- Light Theme Variables (will be applied via .light-theme class) --- */
+    --bg-color-light: hsl(0, 0%, 95%);
+    --bg-gradient-start-light: hsl(0, 0%, 98%);
+    --bg-gradient-end-light: hsl(200, 10%, 90%);
+    --text-color-light: hsl(240, 5%, 20%); /* dark grey */
+
+    --accent-color-light: hsl(195, 95%, 50%); /* keep same accent hue */
+    --accent-glow-light: hsla(195, 95%, 40%, 0.3); /* less intense glow for light theme */
+
+    --warning-color-light: hsl(0, 90%, 50%); /* darker red for contrast */
+    --warning-glow-light: hsla(0, 90%, 60%, 0.3);
+
+    --highlight-move-dot-light: hsl(120, 80%, 40%); /* darker green */
+    --tictactoe-player-O-light: hsl(120, 80%, 40%);
+    --tictactoe-player-O-glow-light: hsla(120, 80%, 50%, 0.3);
+
+    --chess-board-dark-light: hsl(240, 10%, 75%); /* light grey-blue for dark squares */
+    --chess-board-light-light: hsl(240, 20%, 90%); /* very light grey-blue for light squares */
+
+    --tictactoe-board-bg-light: hsl(240, 10%, 75%);
+    --tictactoe-square-bg-light: hsl(240, 20%, 90%);
+    --tictactoe-square-border-light: hsl(240, 15%, 80%); /* Adjusted for thinner, less contrasting line */
+    --tictactoe-player-X-light: var(--warning-color-light);
+
+    --ui-panel-bg-light: hsl(0, 0%, 98%);
+    --header-text-light: hsl(240, 5%, 15%);
+    --button-bg-light: var(--accent-color-light);
+    --button-hover-light: hsl(195, 95%, 35%);
+    --dialog-bg-light: hsl(0, 0%, 90%);
+    --dialog-border-light: hsl(240, 5%, 70%);
+
+    /* Toggle Switch variables (Light theme) */
+    --track-bg-light: hsl(0, 0%, 80%);
+    --track-border-light: hsl(0, 0%, 70%);
+    --handle-bg-light: var(--accent-color-light);
+    --handle-icon-color-light: hsl(0, 0%, 15%); /* Darker icon on colored handle for contrast */
+
+    --selected-square-border-light: var(--selected-square-border-light);
+    --in-check-bg-light: hsl(0, 90%, 85%); /* light red background for check */
+    --turn-indicator-white-light: var(--turn-indicator-white-light);
+    --turn-indicator-black-light: hsl(240, 5%, 40%); /* dark grey for black's turn indicator */
+    --highlight-capture-ring-light: var(--warning-color-light);
+}
+
+/* Light Theme Overrides */
+body.light-theme {
+    --bg-color: var(--bg-color-light);
+    --bg-gradient-start: var(--bg-gradient-start-light);
+    --bg-gradient-end: var(--bg-gradient-end-light);
+    --text-color: var(--text-color-light);
+
+    --accent-color: var(--accent-color-light);
+    --accent-glow: var(--accent-glow-light);
+
+    --warning-color: var(--warning-color-light);
+    --warning-glow: var(--warning-glow-light);
+    --highlight-move-dot: var(--highlight-move-dot-light);
+    --tictactoe-player-O: var(--tictactoe-player-O-light);
+    --tictactoe-player-O-glow: var(--tictactoe-player-O-glow-light);
+
+    --chess-board-dark: var(--chess-board-dark-light);
+    --chess-board-light: var(--chess-board-light-light);
+
+    --tictactoe-board-bg: var(--tictactoe-board-bg-light);
+    --tictactoe-square-bg: var(--tictactoe-square-bg-light);
+    --tictactoe-square-border: var(--tictactoe-square-border-light);
+    --tictactoe-player-X: var(--tictactoe-player-X-light);
+
+    --ui-panel-bg: var(--ui-panel-bg-light);
+    --header-text: var(--header-text-light);
+    --button-bg: var(--button-bg-light);
+    --button-hover: var(--button-hover-light);
+    --dialog-bg: var(--dialog-bg-light);
+    --dialog-border: var(--dialog-border-light);
+
+    --track-bg: var(--track-bg-light);
+    --track-border: var(--track-border-light);
+    --handle-bg: var(--handle-bg-light);
+    --handle-icon-color: var(--handle-icon-color-light);
+
+    --selected-square-border: var(--selected-square-border-light);
+    --in-check-bg: var(--in-check-bg-light);
+    --turn-indicator-white: var(--turn-indicator-white-light);
+    --turn-indicator-black: var(--turn-indicator-black-light);
+    --highlight-capture-ring: var(--highlight-capture-ring-light);
+}
+
+
+body {
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%); /* Radial gradient for depth */
+    margin: 0;
+    color: var(--text-color);
+    overflow: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease, background 0.3s ease; /* Transition for theme changes */
+    position: relative; /* Make body a positioning context for absolute children */
+}
+
+.game-container {
+    background-color: var(--ui-panel-bg);
+    border-radius: 12px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7), 0 0 35px var(--accent-glow); /* Deeper shadow with more prominent glow */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    max-width: 90%;
+    margin: 20px;
+    position: relative;
+    animation: fadeInScale 0.8s ease-out;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; /* Transition for theme changes */
+    animation: containerGlow 4s infinite alternate ease-in-out;
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes containerGlow {
+    from {
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7), 0 0 30px var(--accent-glow);
+        border-color: hsla(195, 95%, 50%, 0.2); /* Subtle border glow start, using new accent */
+    }
+    to {
+        box-shadow: 0 18px 60px rgba(0, 0, 0, 0.8), 0 0 45px var(--accent-glow); /* Stronger shadows */
+        border-color: hsla(195, 95%, 60%, 0.5); /* Stronger border glow end, using new accent */
+    }
+}
+
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--accent-color);
+    margin-top: 0;
+    font-size: 3.5em;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px var(--accent-glow), 0 0 25px var(--accent-color);
+    animation: pulsateGlow 2s infinite alternate ease-in-out;
+    transition: color 0.3s ease, text-shadow 0.3s ease; /* Transition for theme changes */
+}
+
+@keyframes pulsateGlow {
+    from { text-shadow: 0 0 10px hsla(195, 95%, 65%, 0.5), 0 0 20px var(--accent-glow), 0 0 5px var(--accent-color); }
+    to { text-shadow: 0 0 15px hsla(195, 95%, 65%, 0.8), 0 0 35px var(--accent-glow), 0 0 10px var(--accent-color); }
+}
+
+/* Theme Toggle Button (The track of the switch) */
+.theme-toggle-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 60px; /* Width of the toggle switch track */
+    height: 30px; /* Height of the toggle switch track */
+    border-radius: 15px; /* Half of height for fully rounded ends */
+    background: var(--track-bg);
+    border: 1px solid var(--track-border);
+    cursor: pointer;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.3); /* Inner shadow for depth */
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    z-index: 10;
+    padding: 0; /* Ensure no padding interferes with handle positioning */
+    display: block; /* Important for containing absolute child */
+}
+
+.theme-toggle-button:hover {
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.4), 0 0 10px var(--accent-glow);
+}
+
+/* The sliding handle (knob) with the icon inside */
+.toggle-handle {
+    width: 26px; /* Size of the circular handle */
+    height: 26px;
+    background-color: var(--handle-bg);
+    border-radius: 50%;
+    position: absolute;
+    top: 2px; /* Vertically centered: (button-height - handle-height) / 2 */
+    left: 2px; /* Initial position for dark theme (handle on left) */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4), 0 0 8px var(--accent-glow); /* Handle shadow */
+    transition: left 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    display: flex; /* To center the icon inside */
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Ensure icon doesn't spill if slightly larger */
+}
+
+.toggle-handle svg {
+    width: 80%; /* Icon size relative to handle */
+    height: 80%;
+    color: var(--handle-icon-color);
+    position: static; /* Let flexbox center it */
+    transition: opacity 0.3s ease, color 0.3s ease;
+    fill: currentColor; /* Ensure SVG fill color changes with parent */
+    /* stroke: currentColor; /* For sun rays, if using strokes */
+    /* stroke-linecap: round;
+    stroke-linejoin: round; */
+}
+
+/* Hide sun icon in handle when dark, show moon. Vice versa. */
+.toggle-handle .sun-icon { opacity: 1; }
+.toggle-handle .moon-icon { opacity: 0; }
+
+body.light-theme .toggle-handle .sun-icon { opacity: 0; }
+body.light-theme .toggle-handle .moon-icon { opacity: 1; }
+
+
+/* Position of the handle based on theme */
+body.light-theme .toggle-handle {
+    left: calc(100% - 2px - 26px); /* Move handle to the right for light theme */
+    background-color: var(--handle-bg-light);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2), 0 0 8px var(--accent-glow-light);
+}
+
+/* Common Info/Button Styles */
+#chess-game-info, #tictactoe-game-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    font-size: 1.15em;
+    font-weight: 400;
+    color: var(--text-color);
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+#chess-current-turn, #tictactoe-current-turn {
+    padding: 14px 28px;
+    background-color: var(--ui-panel-bg);
+    color: var(--header-text);
+    border-radius: 8px;
+    min-width: 200px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    border: 1px solid var(--dialog-border);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 1px;
+}
+
+#chess-current-turn.white-turn {
+    border-color: var(--turn-indicator-white);
+    box-shadow: 0 0 20px var(--accent-glow), inset 0 0 8px var(--accent-color);
+    color: var(--text-color);
+}
+
+#chess-current-turn.black-turn {
+    border-color: var(--turn-indicator-black);
+    box-shadow: 0 0 10px rgba(255,255,255,0.2), inset 0 0 5px var(--turn-indicator-black);
+    color: var(--text-color);
+}
+
+#tictactoe-current-turn.player-X-turn {
+    border-color: var(--tictactoe-player-X);
+    box-shadow: 0 0 20px var(--tictactoe-player-X-glow), inset 0 0 8px var(--tictactoe-player-X);
+    color: var(--text-color);
+}
+
+#tictactoe-current-turn.player-O-turn {
+    border-color: var(--tictactoe-player-O);
+    box-shadow: 0 0 20px var(--tictactoe-player-O-glow), inset 0 0 8px var(--tictactoe-player-O);
+    color: var(--text-color);
+}
+
+
+#chess-game-status, #tictactoe-game-status {
+    color: var(--warning-color);
+    font-weight: bold;
+    /* min-height: 1.8em; Removed to allow it to collapse when empty */
+    text-align: center;
+    animation: statusFlash 0.5s ease-out;
+    text-shadow: 0 0 10px var(--warning-glow);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.1em;
+    padding: 5px 0;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+@keyframes statusFlash {
+    0% { opacity: 0; transform: translateY(-10px) scale(0.8); }
+    70% { opacity: 1; transform: translateY(0) scale(1.05); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.back-button {
+    padding: 16px 35px;
+    font-size: 1.15em;
+    font-weight: bold;
+    color: var(--header-text);
+    background-color: var(--button-bg);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease, text-shadow 0.2s ease, color 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 18px var(--accent-glow);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.back-button:hover {
+    background-color: var(--button-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 30px var(--accent-glow);
+    text-shadow: 0 0 12px rgba(255,255,255,0.9);
+}
+
+.back-button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 0 5px rgba(255,255,255,0.15);
+    background-color: hsl(195, 95%, 35%);
+    text-shadow: 0 0 6px rgba(255,255,255,0.7);
+}
+
+/* Game Type Selection Styles */
+#game-type-selection, #chess-mode-selection, #tictactoe-mode-selection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+    background-color: var(--dialog-bg);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 25px var(--accent-glow);
+    margin-top: 30px;
+    animation: fadeInScale 0.8s ease-out;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#game-type-selection p, #chess-mode-selection p, #tictactoe-mode-selection p {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6em;
+    color: var(--text-color);
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.game-type-button, .mode-button {
+    padding: 18px 35px;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--header-text);
+    background-color: var(--button-bg);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease, color 0.3s ease;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3), 0 0 15px var(--accent-glow);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    min-width: 280px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.game-type-button:hover, .mode-button:hover {
+    background-color: var(--button-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 30px var(--accent-glow);
+}
+
+.game-type-button:active, .mode-button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 0 5px rgba(255,255,255,0.15);
+    background-color: hsl(195, 95%, 35%);
+    text-shadow: 0 0 6px rgba(255,255,255,0.7);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Chessboard Specific Styles */
+#chessboard {
+    display: grid;
+    grid-template-columns: repeat(8, 70px);
+    grid-template-rows: repeat(8, 70px);
+    border: 4px solid var(--accent-color);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.7), 0 0 35px var(--accent-glow);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#chessboard .square {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    position: relative;
+    box-sizing: border-box;
+    transition: background-color 0.1s ease, filter 0.1s ease, transform 0.1s ease, box-shadow 0.1s ease;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+#chessboard .light {
+    background-color: var(--chess-board-light);
+}
+
+#chessboard .dark {
+    background-color: var(--chess-board-dark);
+}
+
+#chessboard .square img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
+    transform: scale(0.95);
+    transition: transform 0.15s ease-out, filter 0.15s ease-out;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
+}
+
+#chessboard .square.selected {
+    box-shadow: inset 0 0 0 4px var(--selected-square-border), 0 0 18px var(--accent-glow);
+    background-color: hsla(195, 95%, 50%, 0.18);
+}
+
+#chessboard .square.selected img {
+    transform: scale(1.1) translateY(-8px);
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.8)) brightness(1.2);
+    z-index: 2;
+}
+
+/* Hover effect for highlight squares (interactive feedback) */
+#chessboard .square.highlight-move:hover,
+#chessboard .square.highlight-capture:hover {
+    cursor: pointer;
+    background-color: hsla(195, 95%, 50%, 0.25);
+    filter: brightness(1.3);
+    transform: scale(1.03);
+    box-shadow: 0 0 12px rgba(255,255,255,0.4);
+}
+
+#chessboard .square.highlight-move::after {
+    content: '';
+    position: absolute;
+    width: 40%;
+    height: 40%;
+    background-color: var(--highlight-move-dot);
+    border-radius: 50%;
+    opacity: 0.95;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow: 0 0 18px var(--highlight-move-dot), inset 0 0 6px rgba(255,255,255,0.6);
+    animation: highlightPulse 0.8s infinite alternate ease-in-out;
+}
+
+#chessboard .square.highlight-capture::after {
+    content: '';
+    position: absolute;
+    width: 95%;
+    height: 95%;
+    border: 5px solid var(--highlight-capture-ring);
+    border-radius: 50%;
+    opacity: 0.98;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow: 0 0 25px var(--warning-glow), inset 0 0 10px var(--warning-color);
+    animation: highlightRingPulse 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes highlightPulse {
+    from { transform: scale(0.6); opacity: 0.7; }
+    to { transform: scale(1); opacity: 0.95; }
+}
+
+@keyframes highlightRingPulse {
+    from { transform: scale(0.8); opacity: 0.8; border-width: 4px; }
+    to { transform: scale(1.0); opacity: 0.98; border-width: 5px; }
+}
+
+#chessboard .square.in-check {
+    background-color: var(--in-check-bg) !important;
+    box-shadow: inset 0 0 0 5px var(--warning-color), 0 0 30px var(--warning-glow);
+    animation: pulseRed 1s infinite alternate ease-in-out;
+}
+
+@keyframes pulseRed {
+    from { box-shadow: inset 0 0 0 4px var(--warning-color), 0 0 20px var(--warning-glow); }
+    to { box-shadow: inset 0 0 0 6px var(--warning-color), 0 0 50px var(--warning-glow); }
+}
+
+/* Promotion Dialog */
+#promotion-dialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--dialog-bg);
+    border: 3px solid var(--accent-color);
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px var(--accent-glow);
+    padding: 35px;
+    text-align: center;
+    z-index: 1000;
+    opacity: 0;
+    transform: translate(-50%, -70%) scale(0.8);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#promotion-dialog.hidden {
+    display: none;
+}
+
+#promotion-dialog:not(.hidden) {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#promotion-dialog p {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 30px;
+    font-size: 1.4em;
+    color: var(--text-color);
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-shadow: 0 0 8px rgba(0,0,0,0.5);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.promotion-options {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.promotion-piece {
+    width: 75px;
+    height: 75px;
+    cursor: pointer;
+    border: 3px solid var(--chess-board-dark);
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    padding: 8px;
+    background-color: var(--chess-board-light);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.promotion-piece:hover {
+    border-color: var(--accent-color);
+    transform: scale(1.2);
+    background-color: var(--chess-board-light);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent-glow);
+}
+
+/* Tic-Tac-Toe Specific Styles */
+#tictactoe-board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    /* Removed border from the container for a cleaner look */
+    /* border: 4px solid var(--accent-color); */
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.7), 0 0 35px var(--accent-glow);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--tictactoe-board-bg);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.tictactoe-square {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4em;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: var(--text-color);
+    border: 1px solid var(--tictactoe-square-border); /* Thinner border */
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease, color 0.3s ease, text-shadow 0.3s ease;
+    background-color: var(--tictactoe-square-bg);
+    text-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+.tictactoe-square:nth-child(3n+1) { border-left: none; } /* Remove left border for first column */
+.tictactoe-square:nth-child(-n+3) { border-top: none; }   /* Remove top border for first row */
+
+/* Restore borders for the Tic-Tac-Toe board container */
+#tictactoe-board {
+    border: 4px solid var(--accent-color); /* Added back outer border */
+}
+
+
+.tictactoe-square:not(.player-X):not(.player-O):hover {
+    background-color: hsl(240, 10%, 22%); /* Slightly lighter than square bg on hover */
+    transform: scale(1.05);
+    box-shadow: inset 0 0 15px rgba(255,255,255,0.2), 0 0 12px var(--accent-glow);
+}
+/* Light theme specific hover for empty tictactoe squares */
+body.light-theme .tictactoe-square:not(.player-X):not(.player-O):hover {
+    background-color: hsl(240, 20%, 85%); /* Slightly darker than light square bg on hover */
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.1), 0 0 12px var(--accent-glow);
+}
+
+
+.tictactoe-square.player-X {
+    color: var(--tictactoe-player-X);
+    text-shadow: 0 0 15px var(--tictactoe-player-X-glow), 0 0 5px var(--tictactoe-player-X);
+}
+
+.tictactoe-square.player-O {
+    color: var(--tictactoe-player-O);
+    text-shadow: 0 0 15px var(--tictactoe-player-O-glow), 0 0 5px var(--tictactoe-player-O);
+}
+
+/* Responsive adjustments */
+@media (max-width: 650px) {
+    #chessboard {
+        grid-template-columns: repeat(8, 40px);
+        grid-template-rows: repeat(8, 40px);
+        border-width: 3px;
+        border-radius: 4px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+    }
+
+    #chessboard .square {
+        width: 40px;
+        height: 40px;
+        border: 0.5px solid rgba(255,255,255,0.02);
+    }
+
+    #tictactoe-board {
+        grid-template-columns: repeat(3, 80px);
+        grid-template-rows: repeat(3, 80px);
+        border-width: 3px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+    }
+
+    .tictactoe-square {
+        width: 80px;
+        height: 80px;
+        font-size: 3em;
+        border-width: 1px;
+    }
+
+    h1 {
+        font-size: 2.2em;
+        letter-spacing: 1.5px;
+    }
+
+    #chess-game-info, #tictactoe-game-info {
+        font-size: 0.9em;
+        gap: 12px;
+    }
+
+    #chess-current-turn, #tictactoe-current-turn {
+        min-width: 120px;
+        padding: 10px 18px;
+        font-size: 0.9em;
+    }
+
+    .back-button {
+        padding: 12px 25px;
+        font-size: 0.95em;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 12px var(--accent-glow);
+    }
+
+    .promotion-piece {
+        width: 55px;
+        height: 55px;
+        padding: 5px;
+    }
+
+    #promotion-dialog {
+        padding: 25px;
+        border-width: 2px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 25px var(--accent-glow);
+    }
+
+    #promotion-dialog p {
+        font-size: 1.1em;
+        margin-bottom: 20px;
+    }
+
+    .promotion-options {
+        gap: 15px;
+    }
+
+    .game-container {
+        padding: 30px;
+        gap: 25px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-glow);
+    }
+
+    #game-type-selection p, #chess-mode-selection p, #tictactoe-mode-selection p {
+        font-size: 1.3em;
+    }
+
+    .game-type-button, .mode-button {
+        padding: 14px 28px;
+        font-size: 1.1em;
+        min-width: 220px;
+    }
+
+    .theme-toggle-button {
+        width: 55px;
+        height: 30px;
+        top: 15px;
+        right: 15px;
+        border-radius: 15px; /* ensure it stays rounded on smaller screens */
+    }
+    .toggle-handle {
+        width: 24px; /* slightly smaller handle */
+        height: 24px;
+        top: 2px; /* (30-24)/2 */
+        left: 2px;
+    }
+    body.light-theme .toggle-handle {
+        left: calc(100% - 2px - 24px); /* adjust for new handle size */
+    }
+    .toggle-handle svg {
+        width: 70%; /* icon slightly smaller inside handle */
+        height: 70%;
+    }
+}
